@@ -76,7 +76,7 @@ chatForm?.addEventListener('submit',e=>{
   const bubble = document.createElement('div');
   bubble.className = 'message mine';
   bubble.textContent = text;
-  chatMessages.appendChild(bubble);
+  chatMessages.appendChild(bubble);\n  const ca=document.getElementById('chatAch');if(ca)ca.textContent='Получено ✓';
   chatInput.value = '';
   chatMessages.scrollTop = chatMessages.scrollHeight;
 });
@@ -96,3 +96,106 @@ document.getElementById('copyId')?.addEventListener('click',async()=>{
   try{await navigator.clipboard.writeText(id);document.getElementById('copyId').textContent='СКОПИРОВАНО ✓';}
   catch{document.getElementById('copyId').textContent=id;}
 });
+
+// Локальная демо-регистрация/вход. Не использовать как production auth.
+let accountMode = 'login';
+const accountForm = document.getElementById('accountForm');
+const accountName = document.getElementById('accountName');
+const accountPass = document.getElementById('accountPass');
+const accountStatus = document.getElementById('accountStatus');
+const accountProfile = document.getElementById('accountProfile');
+const accountSubmit = document.getElementById('accountSubmit');
+function setAccountMode(mode){
+  accountMode=mode;
+  document.getElementById('showLogin')?.classList.toggle('active',mode==='login');
+  document.getElementById('showRegister')?.classList.toggle('active',mode==='register');
+  if(accountSubmit) accountSubmit.textContent=mode==='login'?'ВОЙТИ ↗':'СОЗДАТЬ АККАУНТ ↗';
+}
+document.getElementById('showLogin')?.addEventListener('click',()=>setAccountMode('login'));
+document.getElementById('showRegister')?.addEventListener('click',()=>setAccountMode('register'));
+function showAccount(name){
+  accountProfile.classList.add('visible');
+  accountForm.style.display='none';
+  document.getElementById('loggedName').textContent=name;
+  document.getElementById('accountAch').textContent='Получено ✓';
+}
+accountForm?.addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=accountName.value.trim();
+  const pass=accountPass.value;
+  if(!name||!pass)return;
+  const key='ragekot_demo_'+name.toLowerCase();
+  if(accountMode==='register'){
+    if(localStorage.getItem(key)){accountStatus.textContent='Такой ник уже зарегистрирован в этом браузере.';return;}
+    localStorage.setItem(key,JSON.stringify({name,password:pass}));
+    accountStatus.textContent='Аккаунт создан! Ты вошёл.';
+    showAccount(name);
+  }else{
+    const saved=localStorage.getItem(key);
+    if(!saved){accountStatus.textContent='Аккаунт не найден. Попробуй создать его.';return;}
+    try{const data=JSON.parse(saved);if(data.password!==pass){accountStatus.textContent='Неверный пароль.';return;}showAccount(data.name);}
+    catch{accountStatus.textContent='Ошибка данных аккаунта.';}
+  }
+});
+document.getElementById('logoutBtn')?.addEventListener('click',()=>{
+  accountProfile.classList.remove('visible');accountForm.style.display='flex';accountPass.value='';accountStatus.textContent='Ты вышел из аккаунта.';
+});
+
+// Local account prototype: accounts are kept in this browser only.
+// For real multi-user accounts on Railway, connect a backend/database.
+const accountForms = document.getElementById('accountForms');
+const accountDashboard = document.getElementById('accountDashboard');
+const registerForm = document.getElementById('registerForm');
+const loginForm = document.getElementById('loginForm');
+const accountStatus = document.getElementById('accountStatus');
+const showRegister = document.getElementById('showRegister');
+const showLogin = document.getElementById('showLogin');
+function getAccounts(){ try{return JSON.parse(localStorage.getItem('ragekot_accounts')||'{}')}catch{return {}} }
+function setAccounts(data){localStorage.setItem('ragekot_accounts',JSON.stringify(data))}
+function switchAccountTab(tab){
+  const reg=tab==='register';
+  registerForm.hidden=!reg;loginForm.hidden=reg;
+  showRegister.classList.toggle('active',reg);showLogin.classList.toggle('active',!reg);
+  accountStatus.textContent='';
+}
+showRegister?.addEventListener('click',()=>switchAccountTab('register'));
+showLogin?.addEventListener('click',()=>switchAccountTab('login'));
+function displayAccount(nick,id){
+  accountForms.hidden=true;accountDashboard.hidden=false;
+  document.getElementById('accountNickname').textContent=nick;
+  document.getElementById('accountId').textContent='ID: '+id;
+}
+registerForm?.addEventListener('submit',e=>{
+  e.preventDefault();
+  const nick=document.getElementById('registerName').value.trim();
+  const pass=document.getElementById('registerPassword').value;
+  const accounts=getAccounts(), key=nick.toLowerCase();
+  if(accounts[key]){accountStatus.textContent='Такой ник уже зарегистрирован в этом браузере.';return}
+  const id='RK-'+Math.random().toString(36).slice(2,8).toUpperCase();
+  // Demo only; real auth must hash passwords server-side.
+  accounts[key]={nick,id,password:pass,achievements:['visit','account']};
+  setAccounts(accounts);localStorage.setItem('ragekot_current',key);
+  displayAccount(nick,id);
+});
+loginForm?.addEventListener('submit',e=>{
+  e.preventDefault();
+  const nick=document.getElementById('loginName').value.trim(), pass=document.getElementById('loginPassword').value;
+  const key=nick.toLowerCase(), user=getAccounts()[key];
+  if(!user||user.password!==pass){accountStatus.textContent='Неверный ник или пароль.';return}
+  localStorage.setItem('ragekot_current',key);displayAccount(user.nick,user.id);
+});
+document.getElementById('logoutBtn')?.addEventListener('click',()=>{
+  localStorage.removeItem('ragekot_current');accountDashboard.hidden=true;accountForms.hidden=false;switchAccountTab('login');
+});
+const savedUser=localStorage.getItem('ragekot_current');
+if(savedUser){const u=getAccounts()[savedUser];if(u)displayAccount(u.nick,u.id)}
+// Achievement toggles are visual prototype flags, saved per account/browser.
+function markAchievement(code){
+  const current=localStorage.getItem('ragekot_current');if(!current)return;
+  const accounts=getAccounts(),u=accounts[current];if(!u)return;
+  if(!u.achievements.includes(code)){u.achievements.push(code);accounts[current]=u;setAccounts(accounts)}
+  const map={secret:'Искатель секретов',message:'Первое сообщение'};
+  if(map[code])document.querySelectorAll('.achievement').forEach(el=>{
+    if(el.textContent.includes(map[code]))el.classList.add('unlocked');
+  });
+}
