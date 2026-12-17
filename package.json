@@ -1,0 +1,12 @@
+{
+  "name": "ragekot-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Animated personal website for RAGEKOT",
+  "scripts": {
+    "start": "npx serve -s . -l $PORT"
+  },
+  "dependencies": {
+    "serve": "^14.2.4"
+  }
+}
