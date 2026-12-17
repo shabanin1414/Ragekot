@@ -1,24 +1,31 @@
-// Небольшие эффекты появления элементов при прокрутке
-const cards = document.querySelectorAll('.social-card, .about-content, .socials h2');
-const observer = new IntersectionObserver(entries => {
+// Запускаем эффект удара шаром, когда секция попадает в экран
+const about = document.querySelector('.about');
+const impactObserver = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      observer.unobserve(entry.target);
+      about.classList.add('animate');
+      impactObserver.disconnect();
     }
   });
-}, { threshold: 0.12 });
+}, {threshold: 0.25});
+impactObserver.observe(about);
 
-cards.forEach(el => {
-  el.classList.add('reveal-on-scroll');
-  observer.observe(el);
+// Плавное появление карточек профилей
+const cards = document.querySelectorAll('.social');
+const cardObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('shown');
+      cardObserver.unobserve(entry.target);
+    }
+  });
+}, {threshold: 0.1});
+cards.forEach(card => {
+  card.style.opacity = '0';
+  card.style.transform = 'translateY(20px)';
+  card.style.transition = 'opacity .6s ease, transform .6s ease';
+  cardObserver.observe(card);
 });
-
-// Параллакс для фоновой сетки — лёгкий и ненавязчивый
-const grid = document.querySelector('.hero-grid');
-window.addEventListener('pointermove', event => {
-  if (!grid || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const x = (event.clientX / window.innerWidth - 0.5) * 8;
-  const y = (event.clientY / window.innerHeight - 0.5) * 8;
-  grid.style.transform = `perspective(500px) rotateX(${8 + y}deg) translate(${x}px, ${y}px)`;
-});
+const style = document.createElement('style');
+style.textContent = '.social.shown{opacity:1!important;transform:translateY(0)!important}';
+document.head.appendChild(style);

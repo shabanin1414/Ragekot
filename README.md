@@ -1,17 +1,14 @@
-# RAGEKOT — сайт
+# RAGEKOT website
 
-Анимированный сайт-визитка: шар появляется, катится и превращается в надпись RAGEKOT. Далее — карточки платформ и ников.
+Responsive animated personal site for Кирилл Шабанин / RAGEKOT.
 
-## Запуск локально
+## Run locally
 ```bash
 npm install
 npm start
 ```
 
-## Деплой на Railway
-1. Создай новый проект на Railway и выбери **Deploy from GitHub repo**.
-2. Загрузи содержимое этой папки в GitHub-репозиторий.
-3. Railway автоматически установит зависимости и запустит `npm start`.
-4. В настройках Railway открой **Networking → Generate Domain**, чтобы получить публичный адрес сайта.
+## Railway deploy
+Upload this folder to a GitHub repository, create a Railway project from that repo, then use Networking → Generate Domain to get a public URL. Railway will use `npm start`.
 
-Сайт адаптирован под мобильные устройства. Основные файлы: `index.html`, `style.css`, `script.js`.
+Files: `index.html`, `style.css`, `script.js`, `package.json`.
