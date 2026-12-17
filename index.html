@@ -17,7 +17,7 @@
 </section>
 <section class="about" id="about">
 <div class="section-kicker">01 / О САЙТЕ</div><div class="impact-stage">
-<div class="impact-copy"><h2>НЕ ПРОСТО НИК.<br>ЭТО <span>RAGEKOT.</span></h2><p>Пустая сцена… тишина…</p><p class="hint">Прокрути вниз — шар влетит сюда!</p></div>
+<div class="impact-copy"><h2>НЕ ПРОСТО НИК.<br>ЭТО <span>RAGEKOT.</span></h2><p class="quiet-line">Пустая сцена. Тишина.</p><p class="hint">Прокрути вниз — шар влетит сюда!</p></div>
 <div class="crash-ball" id="crashBall">●</div><div class="burst-title" id="burstTitle">RAGEKOT!</div><div class="impact-flash"></div>
 </div>
 <div class="about-bottom">ИГРЫ • СТРИМЫ • ВИДЕО • МОЙ МИР</div>
@@ -31,20 +31,37 @@
 <a class="social" href="https://www.fortnite.com/" target="_blank"><b class="icon blue">F</b><small>FORTNITE</small><strong>ragekot ↗</strong></a>
 <a class="social" href="https://www.meta.com/quest/" target="_blank"><b class="icon pink">◉</b><small>META OCULUS</small><strong>ragekot ↗</strong></a>
 </div></section>
-<section class="future"><div class="section-kicker">03 / В БУДУЩЕМ</div><h2>МИР БУДЕТ <span>РАСТИ</span></h2><div class="future-list"><div>✦ Инвентарь</div><div>✦ Крафт</div><div>✦ Сохранение мира</div><div>✦ Генерация бесконечного мира</div></div></section>
-
 <section class="secrets" id="secrets">
-<div class="section-kicker">04 / ЗАСЕКРЕЧЕНО</div>
-<h2>СЕКРЕТНАЯ <span>ЗОНА</span></h2>
-<p class="secret-desc">Тут спрятано кое-что… Только для тех, кто знает код.</p>
+<div class="section-kicker">04 / ДОСТУП ЗАСЕКРЕЧЕН</div>
+<h2>СЕКРЕТНАЯ <span>КОМНАТА</span></h2>
+<p class="secret-desc">Три загадки. Три подсказки спрятаны на сайте. Найди ответы — открой портал.</p>
 <div class="secret-console">
-<div class="console-head"><span class="console-dot"></span><span class="console-dot"></span><span class="console-dot"></span><small>RAGEKOT // CLASSIFIED ACCESS</small></div>
-<label for="secretCode">ВВЕДИ СЕКРЕТНЫЙ КОД</label>
-<div class="secret-entry"><input id="secretCode" type="password" placeholder="••••••••" maxlength="24"><button id="unlockBtn">ОТКРЫТЬ</button></div>
-<p class="secret-status" id="secretStatus">ДОСТУП ЗАКРЫТ — ИЩИ ПОДСКАЗКИ НА САЙТЕ</p>
-<div class="secret-reward" id="secretReward"><b>ACCESS GRANTED ✦</b><p>Ты нашёл секретную комнату RAGEKOT! 🤫</p><p>Ты теперь часть тайного клуба.</p></div>
+<div class="console-head"><span class="console-dot"></span><span class="console-dot"></span><span class="console-dot"></span><small>RAGEKOT // ENCRYPTED</small></div>
+<div class="puzzle-step" id="puzzleStep">
+<strong>ЗАГАДКА 01 / 03</strong>
+<p>Я появляюсь первым, катюсь без ног и исчезаю, когда рождается имя. Кто я?</p>
+<div class="secret-entry"><input id="puzzleAnswer" type="text" placeholder="Твой ответ…" autocomplete="off"><button id="puzzleBtn">ПРОВЕРИТЬ</button></div>
+<p class="secret-status" id="puzzleStatus">Ответы чувствительны к смыслу, не к регистру.</p>
 </div>
-<div class="secret-hint">P.S. Иногда секреты прячутся прямо на главной…</div>
+<div class="secret-reward" id="secretReward"><b>ПОРТАЛ ОТКРЫТ ✦</b><p>Ты прошёл тайное испытание RAGEKOT.</p><p>Секрет найден. Добро пожаловать в закрытый клуб 🤫</p></div>
+</div>
+<div class="secret-hint">Ищи внимательно. Не всё на этом сайте такое, каким кажется.</div>
+</section>
+<section class="profile-area" id="profile">
+<div class="section-kicker">05 / ПРОФИЛЬ И ОБЩЕНИЕ</div>
+<h2>НАЙДИ ДРУЗЕЙ <span>И ОБЩАЙСЯ</span></h2>
+<div class="profile-panel">
+<div class="profile-avatar">R</div>
+<div class="profile-info"><small>ПРОФИЛЬ RAGEKOT</small><strong>Кирилл Шабанин</strong><span>Ваш ID: <b id="userId">RAGE-021-NEW</b> <button id="copyId">КОПИРОВАТЬ</button></span><p>Добавляйся в друзья, оставляй сообщения и делись фото.</p></div>
+</div>
+<div class="chat-demo">
+<div class="chat-head">💬 Сообщения <small>ДЕМО-ЧАТ</small></div>
+<div class="chat-messages" id="chatMessages"><div class="message other">Привет! Это тестовый чат сайта RAGEKOT 👋</div></div>
+<form id="chatForm"><input id="chatInput" placeholder="Напиши сообщение…" maxlength="300"><button type="submit">ОТПРАВИТЬ ↗</button></form>
+<label class="photo-upload">📷 Прикрепить фото <input id="photoInput" type="file" accept="image/*"></label>
+<div id="photoPreview"></div>
+<p class="chat-note">Это демонстрационный чат в браузере. Чтобы сообщения и фотографии доставлялись другим пользователям, нужно подключить сервер и базу данных.</p>
+</div>
 </section>
 \n<footer><span>✦ RAGEKOT</span><span>Кирилл Шабанин • © 2026</span><span>СОЗДАНО С ЛЮБОВЬЮ К ИГРАМ 💜</span></footer>
 <script src="script.js"></script>
