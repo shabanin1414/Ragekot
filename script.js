@@ -29,3 +29,24 @@ cards.forEach(card => {
 const style = document.createElement('style');
 style.textContent = '.social.shown{opacity:1!important;transform:translateY(0)!important}';
 document.head.appendChild(style);
+// Секретная мини-комната. Код можно поменять здесь.
+const unlockBtn = document.getElementById('unlockBtn');
+const secretCode = document.getElementById('secretCode');
+const secretStatus = document.getElementById('secretStatus');
+const secretReward = document.getElementById('secretReward');
+function unlockSecret(){
+  if(!secretCode || !secretStatus || !secretReward) return;
+  if(secretCode.value.trim().toLowerCase() === 'ragekot'){
+    secretStatus.textContent = 'СЕКРЕТ РАЗБЛОКИРОВАН!';
+    secretStatus.classList.add('success');
+    secretReward.classList.add('unlocked');
+    secretCode.classList.add('correct');
+  }else{
+    secretStatus.textContent = 'НЕВЕРНЫЙ КОД. ПОПРОБУЙ ЕЩЁ 🤫';
+    secretStatus.classList.remove('success');
+    secretCode.classList.add('wrong');
+    setTimeout(()=>secretCode.classList.remove('wrong'),500);
+  }
+}
+unlockBtn?.addEventListener('click',unlockSecret);
+secretCode?.addEventListener('keydown',e=>{if(e.key==='Enter')unlockSecret();});
